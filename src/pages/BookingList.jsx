@@ -14,7 +14,12 @@ export default function BookingList() {
 
   const load = async () => {
     setError("");
-    const res = await fetch(`${API}/bookings`, { headers: { "Accept": "application/json" } });
+const res = await fetch(`${API}/bookings`, {
+  headers: {
+    "Accept": "application/json",
+    "ngrok-skip-browser-warning": "true",
+  },
+});
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       setError(data.message || "Ошибка загрузки списка");

@@ -15,7 +15,9 @@ export default function BookingDetails() {
 
   const load = async () => {
     setError("");
-    const res = await fetch(`${API}/bookings/${id}`, { headers: { "Accept": "application/json" } });
+    const res = await fetch(`${API}/bookings/${id}`, { headers: {   "Content-Type": "application/json",
+  "Accept": "application/json",
+  "ngrok-skip-browser-warning": "true", } });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       setError(data.message || "Ошибка загрузки");
@@ -27,7 +29,9 @@ export default function BookingDetails() {
   useEffect(() => { load(); }, [id]);
 
   const cancel = async () => {
-    const res = await fetch(`${API}/bookings/${id}/cancel`, { method: "PATCH", headers: { "Accept": "application/json" } });
+    const res = await fetch(`${API}/bookings/${id}/cancel`, { method: "PATCH", headers: {   "Content-Type": "application/json",
+  "Accept": "application/json",
+  "ngrok-skip-browser-warning": "true", } });
     if (res.ok) load();
   };
 
